@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+  <div class="main max-w-md w-full">
+    <div class="bg-white rounded-2xl shadow-2xl p-8">
+      <h1 class="text-4xl font-bold text-center text-gray-800 mb-2">My First Backend Project</h1>
+      <p class="text-center text-gray-600 mb-8">Enter your title and details for your TASK. </p>
+
+      <form class="space-y-6" action="/create" method="post">
+        <div>
+          <input 
+          name="title"
+            type="text" 
+            placeholder="Enter your title" 
+            class="w-full border-2 border-gray-300 rounded-lg py-3 px-4 text-gray-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition duration-200 placeholder-gray-400"
+            required
+          >
+        </div>
+        <div>
+          <textarea 
+          name="details"
+            placeholder="Describe the task you want to create" 
+            class="w-full border-2 border-gray-300 rounded-lg py-3 px-4 text-gray-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition duration-200 placeholder-gray-400 resize-none h-32"
+            required
+          ></textarea>
+        </div>
+        <button 
+          type="submit" 
+          class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold py-3 px-4 rounded-lg hover:from-blue-600 hover:to-indigo-700 transition duration-200 transform hover:scale-105 shadow-lg"
+        >
+          Submit
+        </button>
+      </form>
+
+      <div class="mt-10 pt-8 border-t border-gray-200">
+        <h2 class="text-lg font-bold text-gray-800 mb-4">View Tasks</h2>
+        <% if (tasks && tasks.length > 0) { %>
+          <% tasks.forEach(task => { %>
+            <div class="bg-gradient-to-br from-indigo-50 to-blue-50 border-2 border-indigo-200 rounded-lg p-6 mt-4 shadow-sm">
+              <div class="flex items-start justify-between mb-2">
+                <h3 class="text-xl font-semibold text-gray-800"><%= task %></h3>
+              </div>
+              <a href="/tasks/<%= task %>" class="text-blue-600 mt-3 underline">Read Details</a>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="text-gray-600">No tasks available.</p>
+        <% } %>
+          
+        </div>
+      </div>
+</body>
+
+
+</body>
+</html>
